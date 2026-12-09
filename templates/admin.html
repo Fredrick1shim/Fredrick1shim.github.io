@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enquiries</title>
+<style>
+:root{--bg:#081329;--card:#0f2044;--line:#223a6e;--text:#eef3ff;--muted:#9fb0d3;--cy:#00c2e0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:18px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{margin:0;font-size:24px;margin-right:auto}
+a,button,select,textarea{font:inherit}
+.btn{background:var(--cy);color:#031219;border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.btn.g{background:transparent;color:var(--text);border:1.5px solid var(--line)}.btn.d{background:transparent;color:#ff8a8a;border:1.5px solid #5a2a3a}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px}
+.tabs a{flex:none;min-height:40px;display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);color:var(--muted);text-decoration:none}
+.tabs a.on{background:var(--cy);border-color:var(--cy);color:#031219;font-weight:600}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;display:grid;gap:8px}
+.lead b{font-size:18px}.muted{color:var(--muted);font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+select,textarea{background:var(--bg);color:var(--text);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}
+textarea{width:100%;min-height:60px}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+</style></head><body><div class="wrap">
+<header><h1>Enquiries</h1>
+<a class="btn g" href="{{ url_for('export_csv') }}">Export CSV</a>
+<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="btn g" type="submit">Log out</button></form></header>
+<div class="tabs">
+<a href="{{ url_for('dashboard') }}" class="{{ 'on' if not flt }}">All</a>
+{% for key,label in statuses %}<a href="{{ url_for('dashboard', status=key) }}" class="{{ 'on' if flt==key }}">{{ label }} {{ counts.get(key,0) }}</a>{% endfor %}
+</div>
+{% for l in leads %}
+<form class="lead" method="post" action="{{ url_for('update_lead', lead_id=l.id) }}">
+<input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<div class="row"><b>{{ l.name or 'No name given' }}</b><span class="muted">{{ l.created_at }} UTC</span></div>
+<div class="muted">{{ l.shop_type }} · {{ l.package }}{% if l.features %} · {{ l.features }}{% endif %}</div>
+{% if l.phone %}<div class="row"><span>{{ l.phone }}</span><a class="btn g" target="_blank" rel="noopener" href="https://wa.me/{{ l.phone|wa }}">WhatsApp</a></div>{% endif %}
+<div class="row"><select name="status" aria-label="Status">{% for key,label in statuses %}<option value="{{ key }}" {{ 'selected' if l.status==key }}>{{ label }}</option>{% endfor %}</select></div>
+<textarea name="notes" placeholder="Notes" maxlength="1000">{{ l.notes }}</textarea>
+<div class="row"><button class="btn" type="submit" name="action" value="save">Save</button><button class="btn d" type="submit" name="action" value="delete">Delete</button></div>
+</form>
+{% else %}<div class="empty">No enquiries here yet.</div>{% endfor %}
+</div></body></html>
