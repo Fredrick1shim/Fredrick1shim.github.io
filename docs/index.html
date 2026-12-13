@@ -71,4 +71,126 @@ section{padding:86px 0}.section-head{max-width:660px;margin-bottom:34px}.section
     <article class="card price-card featured"><span class="popular">Most flexible</span><h3>Business site</h3><p>For stores ready for more ways to connect.</p><div class="price">GH₵2,000–3,000</div><div class="price-note">Starting estimate</div><ul><li>Everything in Storefront</li><li>Categories, search and filters</li><li>Promotions and reviews</li><li>Expanded product catalogue</li><li>Basic search engine setup</li></ul><a class="btn package-wa" data-package="Business site" data-price="GH₵2,000–3,000" href="#contact">Ask about Business site ↗</a></article>
     <article class="card price-card"><h3>Online shop</h3><p>For businesses planning to sell online.</p><div class="price">GH₵3,500–6,000+</div><div class="price-note">Starting estimate</div><ul><li>Everything in Business site</li><li>Larger product catalogue</li><li>WhatsApp ordering flow</li><li>Product and promotion sections</li><li>Custom enquiry experience</li></ul><a class="btn ghost package-wa" data-package="Online shop" data-price="GH₵3,500–6,000+" href="#contact">Discuss an online shop ↗</a></article>
   </div>
-  <p class="fine">Prices 
+  <p class="fine">Prices are estimates, not a final quote. Domain registration, content preparation and large product uploads may be quoted separately. This version uses WhatsApp for enquiries and orders; online checkout and Mobile Money payment processing are not included.</p>
+</div></section>
+<section id="plan"><div class="wrap"><div class="section-head"><div class="kicker">Let’s scope your project</div><h2>What would your website need?</h2><p>Choose your business type and the features you have in mind. I’ll put together a starting package you can send straight to WhatsApp.</p></div>
+  <div class="builder"><div><h3>01 / What kind of business do you run?</h3><div class="chips" id="types" role="group" aria-label="Business type"></div><h3>02 / What should your website do?</h3><div id="feats"></div></div>
+    <div class="result" aria-live="polite"><small>Your suggested starting package</small><div class="big" id="rp"></div><div class="result-name" id="rn"></div><div class="result-desc" id="rs"></div>
+      <label class="fld">Your name (optional)<input id="fn" maxlength="80" autocomplete="name" placeholder="How should I address you?"></label><label class="fld">Your phone number (optional)<input id="fp" type="tel" maxlength="20" autocomplete="tel" placeholder="e.g. 024 123 4567"></label>
+      <a class="btn" id="rb" href="#" target="_blank" rel="noopener">Send project brief on WhatsApp ↗</a>
+    </div>
+  </div>
+</div></section>
+<section id="how"><div class="wrap"><div class="section-head"><div class="kicker">A simple process</div><h2>From idea to online.</h2><p>You’ll know what’s happening at every stage — no mystery process, no surprise scope.</p></div>
+  <div class="steps"><article class="step"><h3>Tell me about your business</h3><p>We discuss your goals, products, customers and what the site needs to do.</p></article><article class="step"><h3>Agree on the plan</h3><p>We settle the pages, features, timeline and cost before development starts.</p></article><article class="step"><h3>Review the design</h3><p>You get to review the direction and give feedback before the final build.</p></article><article class="step"><h3>Launch with confidence</h3><p>Your website goes live, and I walk you through the agreed handover.</p></article></div>
+</div></section>
+</main>
+<section class="end" id="contact"><div class="wrap"><div class="eyebrow">Have a project in mind?</div><h2>Let’s put your business on the map.</h2><p>Tell me what you sell and what you want your website to achieve. We’ll take it from there.</p><a class="btn" id="cb" href="#" target="_blank" rel="noopener">Start a WhatsApp conversation ↗</a></div></section>
+<footer><div class="wrap foot"><span>© <span id="year"></span> Rick’s Web Development · Ghana</span><span id="ph">WhatsApp number to be added before launch</span><a href="#top">Back to top ↑</a></div></footer>
+<script>
+// IMPORTANT: Replace this with your WhatsApp number in international format.
+// Ghana example: 233241234567 (no +, spaces or leading zero).
+const PHONE = "233XXXXXXXXX";
+const $ = selector => document.querySelector(selector);
+const configured = /^\d{10,15}$/.test(PHONE);
+const wa = message => `https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`;
+
+function openWhatsApp(message) {
+  if (!configured) {
+    alert("Please add your WhatsApp number in the PHONE setting near the bottom of index.html before publishing.");
+    return false;
+  }
+  window.open(wa(message), "_blank", "noopener,noreferrer");
+  return true;
+}
+
+$("#year").textContent = new Date().getFullYear();
+if (configured) $("#ph").textContent = "WhatsApp: +" + PHONE;
+
+const contactMessage = "Hello Rick, I'd like to discuss a website for my business.";
+$("#cb").href = configured ? wa(contactMessage) : "#contact";
+$("#cb").addEventListener("click", event => {
+  event.preventDefault();
+  openWhatsApp(contactMessage);
+});
+
+document.querySelectorAll(".package-wa").forEach(button => {
+  const message = `Hello Rick, I'm interested in the ${button.dataset.package} package (${button.dataset.price}). Please send me more details.`;
+  button.href = configured ? wa(message) : "#contact";
+  button.addEventListener("click", event => {
+    event.preventDefault();
+    openWhatsApp(message);
+  });
+});
+
+const S = [
+  ["Gaming store", "A bold catalogue for consoles, games and accessories.", "gaming", "Console catalogue"],
+  ["Phone & accessories", "A clean product-led layout for devices, prices and offers.", "phones", "Product showcase"],
+  ["Computers & laptops", "A more detailed layout for specs, comparisons and enquiries.", "computers", "Specs & comparisons"],
+  ["Electronics store", "One organised home for multiple product categories.", "electronics", "Multi-category store"],
+  ["Repair & IT services", "A service-first layout for repairs, quotations and bookings.", "repair", "Service bookings"],
+  ["Premium tech", "A refined look for specialist and high-end electronics retailers.", "premium", "Premium storefront"]
+];
+const art = (sample, index) => `<div class="sample-art" style="background:${["linear-gradient(135deg,#234c62,#14233e)","linear-gradient(135deg,#3a385f,#17263f)","linear-gradient(135deg,#345c58,#142c3e)","linear-gradient(135deg,#584b36,#1d2c3c)","linear-gradient(135deg,#3d4b70,#17243b)","linear-gradient(135deg,#5a435f,#1d2941)"][index]}"><div class="sample-window"><small>${sample[2]}</small><b>${sample[0]}</b></div></div>`;
+$("#sg").innerHTML = S.map((sample, index) => `<article class="card sample-card">${art(sample,index)}<h3>${sample[0]}</h3><p>${sample[1]}</p><span class="sample-tag">${sample[3]}</span></article>`).join("");
+
+const TYPES = ["Phones and accessories", "Gaming", "Computers and laptops", "Mixed electronics", "Repairs and services"];
+const FEATURES = [
+  ["Product catalogue", 0],
+  ["WhatsApp ordering", 0],
+  ["Search and filters", 1],
+  ["Repair or quotation enquiries", 1],
+  ["Expanded product catalogue", 1],
+  ["Promotions and featured products", 2]
+];
+const PACKAGES = [
+  ["GH₵1,000–1,500", "Storefront"],
+  ["GH₵2,000–3,000", "Business site"],
+  ["GH₵3,500–6,000+", "Online shop"]
+];
+let selectedType = TYPES[0];
+const selectedFeatures = new Set([0,1]);
+
+$("#types").innerHTML = TYPES.map((type,index) => `<button type="button" class="chip" aria-pressed="${index===0}">${type}</button>`).join("");
+$("#feats").innerHTML = FEATURES.map((feature,index) => `<label class="feat"><input type="checkbox" data-index="${index}" ${selectedFeatures.has(index)?"checked":""}>${feature[0]}</label>`).join("");
+
+function updateBrief() {
+  const level = Math.max(0, ...[...selectedFeatures].map(index => FEATURES[index][1]));
+  const selectedPackage = PACKAGES[level];
+  $("#rp").textContent = selectedPackage[0];
+  $("#rn").textContent = selectedPackage[1];
+  $("#rs").textContent = selectedFeatures.size
+    ? "Includes: " + [...selectedFeatures].sort((a,b)=>a-b).map(index => FEATURES[index][0].toLowerCase()).join(", ")
+    : "Select the features you need and we can discuss the best fit.";
+
+  const name = $("#fn").value.trim();
+  const phone = $("#fp").value.trim();
+  const features = [...selectedFeatures].sort((a,b)=>a-b).map(index => FEATURES[index][0]);
+  const message = `Hello Rick, I'm ${name || "interested in a website"}. My business is: ${selectedType}. I'm considering the ${selectedPackage[1]} package (${selectedPackage[0]}). Features I'm interested in: ${features.join(", ") || "I'd like to discuss options"}.${phone ? " My contact number is " + phone + "." : ""}`;
+  $("#rb").href = configured ? wa(message) : "#plan";
+  $("#rb").dataset.message = message;
+}
+
+$("#types").addEventListener("click", event => {
+  const button = event.target.closest(".chip");
+  if (!button) return;
+  selectedType = button.textContent;
+  document.querySelectorAll(".chip").forEach(chip => chip.setAttribute("aria-pressed", String(chip === button)));
+  updateBrief();
+});
+
+$("#feats").addEventListener("change", event => {
+  if (!event.target.matches("input[data-index]")) return;
+  const index = Number(event.target.dataset.index);
+  event.target.checked ? selectedFeatures.add(index) : selectedFeatures.delete(index);
+  updateBrief();
+});
+["#fn", "#fp"].forEach(selector => $(selector).addEventListener("input", updateBrief));
+$("#rb").addEventListener("click", event => {
+  event.preventDefault();
+  openWhatsApp($("#rb").dataset.message || contactMessage);
+});
+updateBrief();
+</script>
+</body>
+</html>
